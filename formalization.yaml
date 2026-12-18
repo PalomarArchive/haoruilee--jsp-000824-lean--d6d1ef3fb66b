@@ -1,0 +1,58 @@
+version: v0.4
+project:
+  name: 'JSP-000824: Spherical Cap Equidistribution of Fekete Points on S² (Erdős #991)'
+  description: 'Unconditional Lean 4 formalization of Erdős Problem #991 (JSP-000824, Brauchart [Br08]):
+    any n-point configuration on the unit 2-sphere S² maximizing the product of pairwise Euclidean distances
+    satisfies the explicit uniform spherical cap discrepancy bound 6 n^{2/3} (log(n+2))^{1/3} ≤ 12 n^{3/4}
+    = o(n).'
+  authors:
+  - haoruilee
+  responsible_maintainers:
+  - haoruilee
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CA
+  - math.NT
+  msc2020:
+  - 11K38
+  - 31B15
+  - 68V20
+sources:
+- title: Optimal logarithmic energy points on the unit sphere
+  authors:
+  - Johann S. Brauchart
+  type: paper
+  location: https://doi.org/10.1090/S0025-5718-08-02085-1
+  relationship: formalizes
+  note: Math. Comp. 77 (2008), 1599-1613, Theorem 1.2 and Corollary 1.3.
+- title: 'Erdős Problem #991'
+  type: other
+  location: https://www.erdosproblems.com/991
+  relationship: background
+  note: Problem statement and bibliography.
+status:
+  scope: Complete unconditional proof for all n-point Fekete configurations on S² (Finset and tuple formulations,
+    all open/closed spherical caps, geodesic/chordal/ambient Euclidean balls).
+  proof_commit: c447055b006b0f7b46275cf8eb841e2f7898a909
+  toolchain: leanprover/lean4:v4.36.0
+  target_theorems:
+  - Erdos991.erdos_991
+  - Erdos991.erdos_991_brauchart
+  - Erdos991.erdos_991_two_thirds_log
+  - JSP000824.exists_isMaxDistProdFinset
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: AI coding agents under human direction and independent verification
+    prompting_notes: Directed, reviewed, and verified by @haoruilee; all target theorems are kernel-checked
+      with zero sorry, zero custom axioms, and zero native_decide.
+review:
+  status: Pre-submission mechanical verification completed (lean-verify audit.py, --trust=0, standard
+    axioms only); independent maintainer review pending.
