@@ -1,0 +1,48 @@
+name: Verify Proof Commit A (c447055b006b)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-commit-a:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout immutable Proof Commit A (c447055b006b0f7b46275cf8eb841e2f7898a909)
+        uses: actions/checkout@v4
+        with:
+          ref: c447055b006b0f7b46275cf8eb841e2f7898a909
+
+      - name: Verify exact Commit A SHA
+        run: |
+          test "$(git rev-parse HEAD)" = "c447055b006b0f7b46275cf8eb841e2f7898a909"
+          git status --short
+
+      - name: Install elan and pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" show
+
+      - name: Hydrate Mathlib cache and build clean from source
+        run: |
+          lake exe cache get
+          lake build JSP000824
+
+      - name: Run --trust=0, per-leaf-module leanchecker, and axiom audit on Commit A
+        run: |
+          lake env lean --trust=0 -DwarningAsError=true JSP000824/Defs.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000824/PositiveDefinite.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000824/ZonalKernel.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000824/Main.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000824.lean
+          lake env leanchecker JSP000824.Defs
+          lake env leanchecker JSP000824.PositiveDefinite
+          lake env leanchecker JSP000824.ZonalKernel
+          lake env leanchecker JSP000824.Main
+          lake env lean --stdin <<'EOF'
+          import JSP000824
+          #print axioms JSP000824.exists_isMaxDistProdFinset
+          EOF
