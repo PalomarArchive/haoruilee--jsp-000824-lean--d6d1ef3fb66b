@@ -38,11 +38,19 @@ jobs:
           lake env lean --trust=0 -DwarningAsError=true JSP000824/ZonalKernel.lean
           lake env lean --trust=0 -DwarningAsError=true JSP000824/Main.lean
           lake env lean --trust=0 -DwarningAsError=true JSP000824.lean
+          lake env lean --trust=0 -DwarningAsError=true verification/SemanticBridge.lean
           lake env leanchecker JSP000824.Defs
           lake env leanchecker JSP000824.PositiveDefinite
           lake env leanchecker JSP000824.ZonalKernel
           lake env leanchecker JSP000824.Main
           lake env lean --stdin <<'EOF'
           import JSP000824
+          #print axioms Erdos991.erdos_991
+          #print axioms Erdos991.erdos_991_brauchart
+          #print axioms Erdos991.erdos_991_two_thirds_log
+          #print axioms JSP000824.erdos_991_finset
+          #print axioms JSP000824.erdos_991_tuple
+          #print axioms JSP000824.erdos_991_tendsto_sphericalCapDiscrepancy
+          #print axioms JSP000824.abs_ncard_inter_sub_area_le_rpow_log
           #print axioms JSP000824.exists_isMaxDistProdFinset
           EOF
