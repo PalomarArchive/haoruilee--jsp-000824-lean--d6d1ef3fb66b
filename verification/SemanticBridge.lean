@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import JSP000824
-import Mathlib.MeasureTheory.Measure.Hausdorff
+module
+
+public import JSP000824
+public import Mathlib.MeasureTheory.Measure.Hausdorff
 
 /-!
 # Independent Pure-Mathlib Semantic Bridge for JSP-000824 (Erdős Problem #991)
@@ -41,6 +43,8 @@ to **zero** `JSP000824`, `PaperLib`, or `TauCeti` definitions:
 4. **`ambient_exists_max_finset`** and **`ambient_exists_max_tuple`**: non-vacuity witnesses proving
    that ambient `Finset` and ordered-tuple maximizers exist for every `n : ℕ`.
 -/
+
+@[expose] public section
 
 namespace JSP000824Audit
 
