@@ -4,19 +4,19 @@ This repository contains an original, clean-room Lean 4 formalization of **JSP-0
 (Erdős Problem #991: spherical cap equidistribution and quantitative discrepancy bounds for
 $n$-point Fekete configurations on $S^2 \subset \mathbb{R}^3$ maximizing $\prod_{i < j} |w_i - w_j|$).
 
-## Upstream Lean Libraries & Verification Tooling (Pinned via Lake)
+## Upstream Lean Libraries & Verification Tooling
 
-1. **`google-deepmind/formal-papers` (`FormalPapers`)**
+1. **`google-deepmind/formal-papers` (`PaperLib` — minimal vendored slice)**
    - URL: https://github.com/google-deepmind/formal-papers
    - Commit: `91adefe6461210c45db016e24d90cbff62062886`
    - License: Apache License 2.0 (Copyright 2026 Google LLC / The PaperLib contributors)
-   - Used for unit-sphere cap geometry, Hausdorff surface area, spherical polar integration, and
-     normalized spherical cap discrepancy (`PaperLib.Geometry.Sphere.CapArea`,
-     `PaperLib.Geometry.Sphere.CapDiscrepancy`, `PaperLib.Geometry.Sphere.SphericalEnergy`,
-     `PaperLib.Geometry.Sphere.VoronoiComparison`), as well as the `axioms` and `module-system`
-     verification executables.
+   - Vendoring: On the `palomar-v4.36.0` branch, the minimal unmodified transitive `PaperLib/`
+     closure (14 `.lean` files under `PaperLib/` plus the empty `PaperLib.lean` module root, 0.7 MB) is vendored directly so verification
+     does not pull the full `FormalPapers` monorepo (`cslib` / `cslib-frontier`). Key entry
+     modules: `PaperLib.Geometry.Sphere.CapArea`, `PaperLib.Geometry.Sphere.CapDiscrepancy`,
+     `PaperLib.Geometry.Sphere.SphericalEnergy`, and `PaperLib.Geometry.Sphere.VoronoiComparison`.
 
-2. **`TauCetiProject/TauCeti`** (transitive dependency of `FormalPapers`)
+2. **`TauCetiProject/TauCeti`** (pinned directly via Lake)
    - URL: https://github.com/TauCetiProject/TauCeti
    - Revision: `v4.36.0` (`d91980bdc255e6e50506be147ad9bcb88eb9fcc0`)
    - License: Apache License 2.0
@@ -24,7 +24,7 @@ $n$-point Fekete configurations on $S^2 \subset \mathbb{R}^3$ maximizing $\prod_
      coordinate projection (`TauCeti.Probability.uniformSphereMeasure`,
      `TauCeti.Probability.map_inner_uniformSphereMeasure`).
 
-3. **`leanprover-community/mathlib4`** (transitive dependency of `FormalPapers`)
+3. **`leanprover-community/mathlib4`** (pinned directly via Lake)
    - URL: https://github.com/leanprover-community/mathlib4
    - Revision: `v4.36.0` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`)
    - License: Apache License 2.0
