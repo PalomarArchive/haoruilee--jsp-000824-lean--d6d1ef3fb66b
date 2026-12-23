@@ -46,3 +46,9 @@ $n$-point Fekete configurations on $S^2 \subset \mathbb{R}^3$ maximizing $\prod_
 - **Jordi Marzo and Albert Mas**, *Discrepancy of minimal Riesz energy points*, Constructive
   Approximation, Vol. 54 (2021), pp. 473–506 (`[MaMa21]`,
   https://doi.org/10.1007/s00365-021-09534-5).
+
+### Vendored `TauCeti` Minimal Slice (`palomar-v4.36.0`)
+
+- **Source**: `https://github.com/TauCetiProject/TauCeti` at commit `d91980bdc255e6e50506be147ad9bcb88eb9fcc0`
+- **License**: Apache License 2.0 (full license text copied to `licenses/TauCeti-Apache-2.0.txt`)
+- **Scope**: **299** unmodified `.lean` files forming the exact transitive `TauCeti` import closure of `Solution` / `JSP000824` / `verification.SemanticBridge` (eliminating the full 33,922-file `TauCeti` repository dependency).
